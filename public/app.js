@@ -60,41 +60,60 @@ class EntryForm extends HTMLElement {
       <style>
         form {
           display: grid;
-          gap: 0.75rem;
-          padding: 1rem;
-          background: white;
-          border-radius: 12px;
-          box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+          gap: 0.9rem;
+          padding: 1.4rem 1.5rem 1.5rem;
+          background: rgba(255, 255, 255, 0.9);
+          border-radius: 16px;
+          border: 1px solid rgba(148, 163, 184, 0.2);
+          box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+          backdrop-filter: blur(6px);
         }
         label {
           display: grid;
           gap: 0.4rem;
           font-size: 0.9rem;
-          color: #4b5563;
+          color: #475569;
+          font-weight: 600;
         }
         input, textarea {
           font: inherit;
-          padding: 0.6rem 0.75rem;
-          border-radius: 8px;
-          border: 1px solid #d1d5db;
+          padding: 0.7rem 0.85rem;
+          border-radius: 10px;
+          border: 1px solid rgba(148, 163, 184, 0.6);
+          background: #f8fafc;
+          color: #0f172a;
+          transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        input:focus, textarea:focus {
+          outline: none;
+          border-color: #6366f1;
+          box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
         }
         textarea {
-          min-height: 120px;
+          min-height: 140px;
           resize: vertical;
         }
         button {
           justify-self: start;
           border: none;
           border-radius: 999px;
-          padding: 0.6rem 1.4rem;
-          background: #2563eb;
+          padding: 0.65rem 1.6rem;
+          background: linear-gradient(120deg, #4f46e5, #6366f1);
           color: white;
           font-weight: 600;
           cursor: pointer;
+          box-shadow: 0 10px 20px rgba(79, 70, 229, 0.25);
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        button:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 14px 24px rgba(79, 70, 229, 0.3);
         }
         button:disabled {
           opacity: 0.6;
           cursor: progress;
+          transform: none;
+          box-shadow: none;
         }
       </style>
       <form>
@@ -150,14 +169,15 @@ class EntryList extends HTMLElement {
       <style>
         .entries {
           display: grid;
-          gap: 1rem;
-          margin-top: 1.5rem;
+          gap: 1.1rem;
+          margin-top: 1.8rem;
         }
         .entry {
-          background: white;
-          border-radius: 12px;
-          padding: 1rem 1.25rem;
-          box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+          background: rgba(255, 255, 255, 0.92);
+          border-radius: 16px;
+          padding: 1.2rem 1.35rem;
+          border: 1px solid rgba(148, 163, 184, 0.2);
+          box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
         }
         header {
           display: flex;
@@ -167,20 +187,23 @@ class EntryList extends HTMLElement {
         }
         h3 {
           margin: 0;
-          font-size: 1.1rem;
+          font-size: 1.15rem;
+          color: #111827;
         }
         span {
-          font-size: 0.8rem;
-          color: #6b7280;
+          font-size: 0.82rem;
+          color: #64748b;
         }
         p {
-          margin: 0.75rem 0 0;
+          margin: 0.85rem 0 0;
           white-space: pre-wrap;
+          line-height: 1.6;
+          color: #0f172a;
         }
         .empty {
-          color: #6b7280;
+          color: #64748b;
           text-align: center;
-          padding: 1.5rem 0;
+          padding: 2rem 0;
         }
       </style>
       <section class="entries"></section>
@@ -220,15 +243,28 @@ class DiaryApp extends HTMLElement {
       <style>
         .container {
           display: grid;
-          gap: 1.5rem;
+          gap: 1.75rem;
+        }
+        header {
+          display: grid;
+          gap: 0.4rem;
         }
         h1 {
           margin: 0;
-          font-size: 2rem;
+          font-size: 2.2rem;
+          letter-spacing: -0.02em;
+        }
+        p {
+          margin: 0;
+          color: #64748b;
+          font-size: 0.95rem;
         }
       </style>
       <div class="container">
-        <h1>日記アプリ</h1>
+        <header>
+          <h1>日記アプリ</h1>
+          <p>静かな時間を記録して、日々の気づきを育てましょう。</p>
+        </header>
         <entry-form></entry-form>
         <entry-list></entry-list>
       </div>
