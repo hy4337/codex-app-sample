@@ -1,0 +1,17 @@
+:root {
+  color-scheme: light;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: #f5f6f8;
+  color: #1b1f24;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1.5rem 3rem;
+}
+
+diary-app {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+}
