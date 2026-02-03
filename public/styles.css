@@ -1,17 +1,28 @@
 :root {
   color-scheme: light;
-  font-family: "Helvetica Neue", Arial, sans-serif;
-  background: #f5f6f8;
-  color: #1b1f24;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  background: #f7f8fb;
+  color: #12151c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  padding: 2rem 1.5rem 3rem;
+  padding: 3rem 1.5rem 4rem;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 500px at 15% -10%, #ffffff 0%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(900px 500px at 85% 0%, rgba(226, 232, 240, 0.6) 0%, rgba(226, 232, 240, 0) 60%),
+    #f4f5f9;
 }
 
 diary-app {
   display: block;
-  max-width: 720px;
+  max-width: 780px;
   margin: 0 auto;
 }
